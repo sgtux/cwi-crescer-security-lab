@@ -5,7 +5,7 @@ import { storageService } from '../../services'
 const initialState = {
     user: storageService.getUser(),
     menu: storageService.getCurrentMenu() || MenuStates.POSTS,
-    securityConfig: {}
+    securityConfig: storageService.getSecurityConfig() || {}
 }
 
 export const appReducer = (state = initialState, action) => {
@@ -19,6 +19,7 @@ export const appReducer = (state = initialState, action) => {
                 window.location.search = ''
             return { ...state, menu: action.payload }
         case ActionTypes.SECURITY_CONFIG_CHANGED:
+            storageService.setSecurityConfig(action.payload || null)
             return { ...state, securityConfig: action.payload }
         default:
             return state

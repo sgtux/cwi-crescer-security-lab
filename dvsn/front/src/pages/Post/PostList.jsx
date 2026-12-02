@@ -52,7 +52,7 @@ export function PostList() {
         try {
             const res = await postService.obterTodos(qsParam)
             setPosts(Array.isArray(res) ? res : [])
-            console.log({ qsParam, filtro, sinitized: DOMPurify.sanitize(filtro || qsParam) })
+            console.log(securityConfig.xssPreventionEnabled)
             setFiltroResult(securityConfig.xssPreventionEnabled ? DOMPurify.sanitize(qsParam) : qsParam)
         } catch (err) {
             console.log(err)
@@ -60,7 +60,7 @@ export function PostList() {
                 dispatch(userChanged(null))
             }
         }
-    }, [filtro, dispatch, securityConfig])
+    }, [dispatch, securityConfig])
 
     useEffect(() => {
         const qsParam = new URLSearchParams(document.location.search).get('filtro')

@@ -1,4 +1,9 @@
 const http = require('http')
+const fs = require('fs')
+const path = require('path')
+
+const favicon = fs.readFileSync(path.join(__dirname, 'favicon.svg'))
+const faviconLink = '<link rel="icon" type="image/svg+xml" href="/favicon.svg">'
 
 let logs = []
 let id = 1
@@ -17,11 +22,17 @@ function formatDate(date) {
 
 const app = http.createServer((req, res) => {
 
+    // O ícone é servido antes do registro para não poluir a lista de logs
+    if (req.url === '/favicon.svg' || req.url === '/favicon.ico') {
+        res.writeHead(200, { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'public, max-age=86400' })
+        return res.end(favicon)
+    }
+
     console.log('URL_REQUEST: ' + req.url)
 
     if (req.url === '/view-logs') {
         console.log(logs)
-        let body = '<html><head><style>table, th, td {border: 1px solid #ccc;border-collapse: collapse;padding:10px }</style><title>Request logs</title></head>'
+        let body = '<html><head><style>table, th, td {border: 1px solid #ccc;border-collapse: collapse;padding:10px }</style><title>Request logs</title>' + faviconLink + '</head>'
         body += '<body style="background-color: #222;color: #ddd;font-family: Roboto, Arial, Helvetica;"><h2>Logs:</h2>'
         body += '<form action="/clear-logs" method="POST"><button style="font-weight: bold;padding: 10px;">CLEAR LOGS</button></form>'
         body += '<table><thead><tr><th>Id</th><th style="width:150px">Date</th><th style="width:400px">Url</th><th>Headers</th></tr></thead><tbody>'
@@ -56,7 +67,7 @@ const app = http.createServer((req, res) => {
         date: new Date()
     })
 
-    res.end('<html><body><h2>Hello World!</h2><br /><br /><button style="font-weight: bold;padding: 10px;" onclick="window.location=\'/view-logs\'">LOGS</button></body></html>')
+    res.end('<html><head>' + faviconLink + '</head><body><h2>Hello World!</h2><br /><br /><button style="font-weight: bold;padding: 10px;" onclick="window.location=\'/view-logs\'">LOGS</button></body></html>')
 })
 
 const PORT = process.env.NODE_PORT || 8088

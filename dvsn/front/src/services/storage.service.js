@@ -12,6 +12,10 @@ const setUser = user => user ? localStorage.setItem(StorageKeys.USER, JSON.strin
 
 const getUser = () => JSON.parse(localStorage.getItem(StorageKeys.USER))
 
+const setSecurityConfig = config => config ? localStorage.setItem(StorageKeys.SECURITY_CONFIG, JSON.stringify(config)) : localStorage.removeItem(StorageKeys.SECURITY_CONFIG)
+
+const getSecurityConfig = () => JSON.parse(localStorage.getItem(StorageKeys.SECURITY_CONFIG))
+
 const getAuthHeaders = () => {
     const token = (getUser() || {}).token
     return token ? { headers: { Authorization: `Bearer ${token}` } } : null
@@ -24,5 +28,7 @@ export const storageService = {
     getToken,
     getUser,
     setUser,
+    setSecurityConfig,
+    getSecurityConfig,
     getAuthHeaders
 }

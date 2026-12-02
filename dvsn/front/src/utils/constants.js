@@ -1,6 +1,7 @@
 export const StorageKeys = {
     CURRENT_MENU: '@CURRENT_MENU',
-    USER: '@USER'
+    USER: '@USER',
+    SECURITY_CONFIG: '@SECURITY_CONFIG'
 }
 
 export const MenuStates = {
