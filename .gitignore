@@ -3,3 +3,5 @@ demo
 dvsn/api/src/main/resources/public
 .idea
 logs
+bom.json
+bom.xml

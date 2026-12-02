@@ -1,10 +1,10 @@
 import { useEffect, useState, useCallback } from 'react'
 import { useDispatch } from 'react-redux'
 
-import { UserBox, Container, UserImage } from './styles'
+import { UserBox, ListContainer, UserGrid, UserImage, UserInfo } from './styles'
 import { usuarioService } from '../../services'
 import { userChanged } from '../../store/actions'
-import { SearchBtn, SearchInput } from '../../components'
+import { SearchBtn, SearchInput, SearchBar, PageTitle } from '../../components'
 
 export function UserList() {
 
@@ -27,19 +27,24 @@ export function UserList() {
     useEffect(() => atualizar(), [atualizar])
 
     return (
-        <Container>
-            <SearchInput onChange={e => setFiltro(e.target.value)} placeholder='Nome ...' />
-            <SearchBtn onClick={() => atualizar()}>Pesquisar</SearchBtn>
-            {!!users.length && users.map(p =>
-                <UserBox key={p.id}>
-                    <UserImage src={p.foto} />
-                    <div style={{ margin: 10, textAlign: 'left' }}>
-                        <div style={{ marginTop: 6 }}>{p.nome} {p.sobrenome}</div>
-                        <div style={{ marginTop: 6 }}>Posts: {p.quantidadePosts}</div>
-                        <div style={{ marginTop: 6 }}>Registrado: {p.criadoEmFormatado}</div>
-                    </div>
-                </UserBox>
-            )}
-        </Container>
+        <ListContainer>
+            <PageTitle>Usuários</PageTitle>
+            <SearchBar>
+                <SearchInput onChange={e => setFiltro(e.target.value)} placeholder='Buscar por nome...' />
+                <SearchBtn onClick={() => atualizar()}><em className="fas fa-search"></em> Pesquisar</SearchBtn>
+            </SearchBar>
+            <UserGrid>
+                {!!users.length && users.map(p =>
+                    <UserBox key={p.id}>
+                        <UserImage src={p.foto} alt="" />
+                        <UserInfo>
+                            <b>{p.nome} {p.sobrenome}</b>
+                            <div>Posts: {p.quantidadePosts}</div>
+                            <div>Registrado: {p.criadoEmFormatado}</div>
+                        </UserInfo>
+                    </UserBox>
+                )}
+            </UserGrid>
+        </ListContainer>
     )
 }

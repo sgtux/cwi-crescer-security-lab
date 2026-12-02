@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react'
 
 import { adminService } from '../../services'
 
-import { TextInput, ErrorMessage, CustomButton } from '../../components'
-import { Container, FieldName } from './styles'
+import { TextInput, ErrorMessage, CustomButton, PageTitle } from '../../components'
+import { Container, Panel, FieldLabel, RadioGroup, ResultBox } from './styles'
 
 export function Hash() {
 
@@ -31,19 +31,27 @@ export function Hash() {
     }
 
     return (
-        <Container>
-            <FieldName>Hash:</FieldName><TextInput style={{ width: 500 }} onChange={e => setHash(e.target.value)} />
-            <br /><br />
-
-            <input type="radio" name="tipo" value="1" onChange={e => setTipo(Number(e.target.value))} />
-            <label>MD5</label><br />
-            <input type="radio" name="tipo" value="2" onChange={e => setTipo(Number(e.target.value))} />
-            <label>SHA1</label><br />
-            <br />
-            <CustomButton onClick={() => quebrar()}>Tentar Quebrar</CustomButton>
-            <br />
-            {resultado && <div><span>Resultado: </span>{resultado}</div>}
-            {errorMessage && <ErrorMessage>{errorMessage}</ErrorMessage>}
+        <Container style={{ maxWidth: 560 }}>
+            <PageTitle>Quebrar Hash (Rainbow Table)</PageTitle>
+            <Panel>
+                <div>
+                    <FieldLabel>Hash</FieldLabel>
+                    <TextInput placeholder="ex.: 5f4dcc3b5aa765d61d8327deb882cf99" onChange={e => setHash(e.target.value)} />
+                </div>
+                <RadioGroup>
+                    <label>
+                        <input type="radio" name="tipo" value="1" onChange={e => setTipo(Number(e.target.value))} />
+                        MD5
+                    </label>
+                    <label>
+                        <input type="radio" name="tipo" value="2" onChange={e => setTipo(Number(e.target.value))} />
+                        SHA1
+                    </label>
+                </RadioGroup>
+                <CustomButton onClick={() => quebrar()}>Tentar Quebrar</CustomButton>
+                {resultado && <ResultBox>Resultado: {resultado}</ResultBox>}
+                {errorMessage && <ErrorMessage>{errorMessage}</ErrorMessage>}
+            </Panel>
         </Container>
     )
 }

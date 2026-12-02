@@ -54,6 +54,25 @@ services:
     volumes: 
       - ./trailer-viewer/files:/usr/local/apache2/htdocs/
 
+  dependency-track:
+    image: dependencytrack/bundled:4.14.7
+    environment:
+      - ALPINE_DATABASE_MODE=embedded
+    deploy:
+      resources:
+        limits:
+          memory: 6g
+        reservations:
+          memory: 4g
+    volumes:
+      - dependency-track-data:/data
+    networks:
+      lan:
+        ipv4_address: 172.45.45.70
+
+volumes:
+  dependency-track-data:
+
 networks:
   lan:
     ipam:

@@ -3,7 +3,7 @@ import { useSelector, useDispatch } from 'react-redux'
 
 import { usuarioService, storageService } from '../../services'
 
-import { TextInput, ErrorMessage, CustomButton, SuccessMessage } from '../../components'
+import { TextInput, ErrorMessage, CustomButton, SuccessMessage, PageTitle } from '../../components'
 import { Container, FieldName } from './styles'
 
 import { userChanged } from '../../store/actions'
@@ -64,14 +64,20 @@ export function EditProfile() {
 
     return (
         <Container>
-            <TextInput style={{ width: 200 }} value={nome} placeholder="Nome" onChange={e => setNome(e.target.value)} />
-            <TextInput style={{ width: 200 }} value={sobrenome} placeholder="Sobrenome" onChange={e => setSobrenome(e.target.value)} />
+            <PageTitle>Editar perfil</PageTitle>
             <div>
-                <FieldName>Foto:</FieldName>
-                <input type='file' style={{ marginTop: 20 }} onChange={e => setFile(e.target.files[0])} />
+                <FieldName>Nome</FieldName>
+                <TextInput value={nome} placeholder="Nome" onChange={e => setNome(e.target.value)} />
             </div>
-            <br /><br />
-            <CustomButton onClick={() => save()}>SALVAR</CustomButton>
+            <div>
+                <FieldName>Sobrenome</FieldName>
+                <TextInput value={sobrenome} placeholder="Sobrenome" onChange={e => setSobrenome(e.target.value)} />
+            </div>
+            <div>
+                <FieldName>Foto</FieldName>
+                <input type='file' onChange={e => setFile(e.target.files[0])} />
+            </div>
+            <CustomButton onClick={() => save()}>Salvar</CustomButton>
             {errorMessage && <ErrorMessage>{errorMessage}</ErrorMessage>}
             {successMessage && <SuccessMessage>{successMessage}</SuccessMessage>}
         </Container>

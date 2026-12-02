@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-import { OverlayContainer, Title, Line, CreatePostButton, CancelPostButton, PostContainer, PostText, ErrorMessage } from './styles'
+import { OverlayContainer, Title, Line, CreatePostButton, CancelPostButton, PostContainer, PostText, ErrorMessage, ActionsContainer } from './styles'
 
 export function NewPostModal({ onClose, onSuccess }) {
 
@@ -25,18 +25,18 @@ export function NewPostModal({ onClose, onSuccess }) {
     }
 
     return (
-        <OverlayContainer>
+        <OverlayContainer onClick={e => e.target === e.currentTarget && onClose()}>
             <PostContainer>
                 <Title>Criar Post</Title>
                 <Line />
                 <PostText placeholder='Escreva algo...' onChange={(e) => setText(e.target.value)}></PostText>
-                <input type='file' style={{ marginTop: 20 }} onChange={e => setFile(e.target.files[0])} />
+                <input type='file' style={{ marginTop: 16 }} onChange={e => setFile(e.target.files[0])} />
                 {errorMessage && <ErrorMessage>{errorMessage}</ErrorMessage>}
                 <Line />
-                <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between' }}>
+                <ActionsContainer>
                     <CancelPostButton onClick={() => onClose()}>Fechar</CancelPostButton>
                     <CreatePostButton disabled={!text} onClick={() => create()}>Criar</CreatePostButton>
-                </div>
+                </ActionsContainer>
             </PostContainer>
         </OverlayContainer>
     )

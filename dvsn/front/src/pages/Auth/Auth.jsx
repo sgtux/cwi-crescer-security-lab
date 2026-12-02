@@ -1,7 +1,8 @@
 import React, { useEffect, useState, useCallback } from 'react'
 import { useDispatch } from 'react-redux'
 
-import { Container, Title } from './styles'
+import { Page, TopBar, Container, Hero, Title, Subtitle } from './styles'
+import { ThemeToggle, Footer } from '../../components'
 
 import { userChanged } from '../../store/actions'
 
@@ -28,16 +29,18 @@ export function Auth() {
     useEffect(() => init(), [init])
 
     return (
-        <Container>
-            <div style={{ display: 'flex', flexDirection: 'row' }}>
-                <div style={{ flex: 1, textAlign: 'left' }}>
-                    <Title>Damn <span style={{ color: '#c34731' }}>Vulnerable</span> Social Network</Title>
-                    <span style={{ fontSize: 30 }}>Uma aplicação vulnerável indicada para testes e entendimento de conceitos de segurança em Aplicações WEB</span>
-                </div>
-                <div style={{ flex: 1 }}>
-                    {isLogin ? <Login onChangeMode={() => setIsLogin(false)} /> : <Create onChangeMode={() => setIsLogin(true)} />}
-                </div>
-            </div>
-        </Container>
+        <Page>
+            <TopBar>
+                <ThemeToggle />
+            </TopBar>
+            <Container>
+                <Hero>
+                    <Title>Damn <span>Vulnerable</span> Social Network</Title>
+                    <Subtitle>Uma aplicação vulnerável indicada para testes e entendimento de conceitos de segurança em Aplicações WEB</Subtitle>
+                </Hero>
+                {isLogin ? <Login onChangeMode={() => setIsLogin(false)} /> : <Create onChangeMode={() => setIsLogin(true)} />}
+            </Container>
+            <Footer />
+        </Page>
     )
 }

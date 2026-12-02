@@ -6,7 +6,7 @@ import DOMPurify from 'dompurify'
 import { userChanged } from '../../store/actions'
 
 import { postService } from '../../services'
-import { SearchBtn, SearchInput } from '../../components'
+import { SearchBtn, SearchInput, SearchBar } from '../../components'
 
 import {
     PostListContainer,
@@ -14,17 +14,23 @@ import {
     PostCardHeader,
     PostUserBox,
     PostProfileImage,
+    CommentProfileImage,
     PostFooter,
     PostCardBody,
+    PostImage,
+    CommentsTitle,
     CommentBox,
+    CommentBubble,
+    CommentHeader,
     NewCommentBox,
     BtnSendComment,
     NewPostButtonBox,
     BtnRemoveComment,
     BtnRemove,
-    Line,
     PostText,
-    NewPostButton
+    NewPostButton,
+    FilterResult,
+    EmptyState
 } from './styles'
 
 import { NewPostModal } from './NewPostModal/NewPostModal'
@@ -45,7 +51,7 @@ export function PostList() {
         setShowNewPost(false)
         try {
             const res = await postService.obterTodos(qsParam)
-            setPosts(res)
+            setPosts(Array.isArray(res) ? res : [])
             console.log({ qsParam, filtro, sinitized: DOMPurify.sanitize(filtro || qsParam) })
             setFiltroResult(securityConfig.xssPreventionEnabled ? DOMPurify.sanitize(qsParam) : qsParam)
         } catch (err) {
@@ -92,9 +98,12 @@ export function PostList() {
 
     return (
         <PostListContainer>
-            <SearchInput value={filtro} onChange={e => setFiltro(e.target.value)} placeholder='Conteúdo ...' />
-            <SearchBtn onClick={() => buscar()}>Buscar</SearchBtn>
-            {!!filtroResult && <div>Resultado para: <span dangerouslySetInnerHTML={{ __html: filtroResult }} /></div>}
+            <SearchBar>
+                <SearchInput value={filtro} onChange={e => setFiltro(e.target.value)} placeholder='Buscar posts...' />
+                <SearchBtn onClick={() => buscar()}><em className="fas fa-search"></em> Buscar</SearchBtn>
+            </SearchBar>
+            {!!filtroResult && <FilterResult>Resultado para: <span dangerouslySetInnerHTML={{ __html: filtroResult }} /></FilterResult>}
+            {!posts.length && <EmptyState>Nenhum post encontrado.</EmptyState>}
             {!!posts.length && posts.map(p =>
                 <PostCard key={p.id}>
                     <PostCardHeader>
@@ -107,37 +116,32 @@ export function PostList() {
                         </PostUserBox>
                         {
                             p.owner &&
-                            <div>
-                                <BtnRemove onClick={() => deletarPost(p.id)}>
-                                    <em className="fa fa-trash"></em>
-                                </BtnRemove>
-                            </div>
+                            <BtnRemove title="Remover post" onClick={() => deletarPost(p.id)}>
+                                <em className="fa fa-trash"></em>
+                            </BtnRemove>
                         }
                     </PostCardHeader>
                     <PostCardBody>
                         <PostText>{p.texto}</PostText>
-                        <div>
-                            <img style={{ maxWidth: '300px', maxHeight: '300px' }} src={p.foto} alt="" />
-                        </div>
+                        {p.foto && <PostImage src={p.foto} alt="" />}
                     </PostCardBody>
-                    <Line />
                     <PostFooter>
-                        Comentários:
+                        <CommentsTitle>Comentários ({p.comentarios.length})</CommentsTitle>
                         {!!p.comentarios.length && p.comentarios.map(x =>
                             <CommentBox key={x.id}>
-                                <PostProfileImage alt="" src={x.usuario.foto} />
-                                <div style={{ marginLeft: 10 }}>
-                                    <div>
-                                        <span style={{ fontSize: 20, fontWeight: 'bold' }}>{x.usuario.nomeCompleto}</span>
-                                        <span style={{ fontSize: 12 }}>{x.criadoEmFormatado}</span>
+                                <CommentProfileImage alt="" src={x.usuario.foto} />
+                                <CommentBubble>
+                                    <CommentHeader>
+                                        <b>{x.usuario.nomeCompleto}</b>
+                                        <small>{x.criadoEmFormatado}</small>
                                         {x.owner &&
-                                            <BtnRemoveComment onClick={() => deletarComentario(x.id)}>
+                                            <BtnRemoveComment title="Remover comentário" onClick={() => deletarComentario(x.id)}>
                                                 <em className="fa fa-trash"></em>
                                             </BtnRemoveComment>
                                         }
-                                    </div>
+                                    </CommentHeader>
                                     <div dangerouslySetInnerHTML={{ __html: securityConfig.xssPreventionEnabled ? DOMPurify.sanitize(x.texto) : x.texto }} />
-                                </div>
+                                </CommentBubble>
                             </CommentBox>)
                         }
                         <NewCommentBox>
@@ -145,15 +149,15 @@ export function PostList() {
                                 value={comentarios[p.id] || ''}
                                 onChange={e => setComentarios({ ...comentarios, ...{ [p.id]: e.target.value, } })}
                             />
-                            <BtnSendComment onClick={() => enviarComentario(p.id)}>Enviar</BtnSendComment>
+                            <BtnSendComment onClick={() => enviarComentario(p.id)}><em className="fas fa-paper-plane"></em> Enviar</BtnSendComment>
                         </NewCommentBox>
                     </PostFooter>
                 </PostCard>)
             }
             {showNewPost && <NewPostModal onSuccess={() => atualizar()} onClose={() => setShowNewPost(false)} />}
             <NewPostButtonBox>
-                <NewPostButton onClick={() => setShowNewPost(true)}>Novo Post</NewPostButton>
+                <NewPostButton onClick={() => setShowNewPost(true)}><em className="fas fa-plus"></em> Novo Post</NewPostButton>
             </NewPostButtonBox>
-        </PostListContainer >
+        </PostListContainer>
     )
 }

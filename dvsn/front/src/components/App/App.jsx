@@ -33,7 +33,9 @@ export function App() {
 	return (
 		<div className="App">
 			<Toolbar />
-			{resolveScreen()}
+			<main className="App-main">
+				{resolveScreen()}
+			</main>
 			<Footer />
 		</div>
 	)

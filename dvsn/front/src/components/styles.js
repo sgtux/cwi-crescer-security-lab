@@ -1,91 +1,134 @@
 import styled from 'styled-components'
 
-export const FooterContainer = styled.div`
+export const FooterContainer = styled.footer`
     text-align: center;
-    font-family: "Roboto","Helvetica","Arial",sans-serif;
-    padding: 20px;
+    padding: 24px;
     font-size: 12px;
-    color: #aaa;
+    color: var(--text-muted);
+`
+
+export const Card = styled.div`
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: 24px;
+`
+
+export const PageTitle = styled.h2`
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 20px;
+`
+
+export const SearchBar = styled.div`
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
 `
 
 export const SearchInput = styled.input`
-    background-color: #fff;
-    border: none;
-    border-radius: 20px 0 0 20px;
-    height: 40px;
+    flex: 1;
+    min-width: 0;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    height: 44px;
     padding: 0 20px;
-    font-size: 16px;
-    margin-top: 4px;
-    transition: 200ms;
+    font-size: 15px;
+    transition: 150ms;
     &:focus {
         outline: 0;
-        box-shadow: 0 0 2px 2px #ddd;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px var(--primary-soft);
     }
 `
 
 export const SearchBtn = styled.button`
-    height: 40px;
-    border-radius: 0 20px 20px 0;
+    height: 44px;
+    border-radius: 999px;
     border: none;
-    transition: 200ms;
-    font-size: 16px;
-    padding: 6px 12px;
-    text-transform: uppercase;
-    margin-bottom: 10px;
+    padding: 0 20px;
+    font-size: 14px;
+    font-weight: 600;
+    background-color: var(--primary);
+    color: var(--primary-contrast);
+    transition: 150ms;
     &:hover {
         cursor: pointer;
-        box-shadow: 0 0 1px 1px #ddd;
-        background-color: #ddd;
+        background-color: var(--primary-hover);
     }
 `
 
 export const TextInput = styled.input`
-    border: 1px solid #bbb;
-    color: #555;
-    font-family: Helvetica, Arial, sans-serif;    
-    height: 30px;
-    vertical-align: middle;
-    border-radius: 4px;
-    font-size: 20px;
-    padding-left: 6px;
+    display: block;
     width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    font-size: 15px;
+    background-color: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    transition: 150ms;
+    &:focus {
+        outline: 0;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px var(--primary-soft);
+    }
 `
 
 export const ErrorMessage = styled.div`
-    color: red;
+    color: var(--danger);
+    background-color: var(--danger-soft);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
     text-align: center;
-    margin-top:10px;
+    margin-top: 12px;
+    &:empty {
+        display: none;
+    }
 `
 
 export const SuccessMessage = styled.div`
-    color: green;
+    color: var(--success);
+    background-color: var(--success-soft);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
     text-align: center;
-    margin-top:10px;
+    margin-top: 12px;
 `
 
 export const CustomButton = styled.button`
-    background-color: #1877f2;
+    background-color: var(--primary);
     width: 100%;
     border: none;
-    border-radius: 6px;
-    color: white;
-    height: 50px;
-    font-size: 30px;
-    transition: 200ms;
+    border-radius: var(--radius-sm);
+    color: var(--primary-contrast);
+    height: 44px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 150ms;
     &:hover {
-        opacity: .8;
+        background-color: var(--primary-hover);
         cursor: pointer;
+    }
+    &:disabled {
+        opacity: .5;
+        cursor: not-allowed;
     }
 `
 
 export const SaveButton = styled(CustomButton)`
-    width: 200px;
+    width: auto;
+    min-width: 140px;
+    padding: 0 24px;
 `
 
-export const ResetButton = styled(CustomButton)`
-    width: 200px;
-    background-color: #ddd;
-    color: #666;
-    margin-left: 10px;
-    margin-right: 10px;
+export const ResetButton = styled(SaveButton)`
+    background-color: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    &:hover {
+        background-color: var(--surface-3);
+    }
 `

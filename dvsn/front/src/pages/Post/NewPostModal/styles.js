@@ -3,80 +3,92 @@ import styled from 'styled-components'
 export const OverlayContainer = styled.div`
     position: fixed;
     z-index: 100;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background-color: #fffc;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background-color: var(--overlay);
+    backdrop-filter: blur(3px);
 `
 
 export const PostContainer = styled.div`
-    margin: 0 auto;
-    margin-top: 200px;
-    width: 400px;
-    background-color: white;
-    border-radius: 10px;
-    box-shadow: 0 0 9px 5px #ddd;
+    width: 100%;
+    max-width: 480px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
     padding: 20px;
 `
 
 export const Line = styled.div`
-    border-top: 1px solid #ccc;
-    margin-top: 20px;
-    margin-bottom: 20px;
+    border-top: 1px solid var(--border);
+    margin: 16px 0;
 `
 
 export const Title = styled.div`
     text-align: center;
-    font-size: 30px;
-
+    font-size: 20px;
+    font-weight: 700;
 `
 
 export const CreatePostButton = styled.button`
-    background-color: #1877f2;
+    flex: 1;
+    background-color: var(--primary);
     border: none;
-    border-radius: 6px;
-    color: white;
-    height: 50px;
-    font-size: 20px;
-    transition: 200ms;
-    padding: 10px;
-    width: 48%;
+    border-radius: var(--radius-sm);
+    color: var(--primary-contrast);
+    height: 44px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 150ms;
     &:hover {
-        opacity: .8;
+        background-color: var(--primary-hover);
         cursor: pointer;
+    }
+    &:disabled {
+        opacity: .5;
+        cursor: not-allowed;
     }
 `
 
 export const CancelPostButton = styled(CreatePostButton)`
-    background-color: #eee;
-    color: #666;
+    background-color: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    &:hover {
+        background-color: var(--surface-3);
+    }
 `
 
 export const ActionsContainer = styled.div`
     display: flex;
-    flex-direction: row;
-    justify-content: space-between;
+    gap: 12px;
 `
 
 export const PostText = styled.textarea`
-    border: none;
-    resize: none;
-    width: 90%;
-    height: 80px;
+    display: block;
+    width: 100%;
+    height: 120px;
+    resize: vertical;
     font-size: 16px;
-    font-family: inherit;
-    padding: 10px;
-    border-radius: 6px;
+    padding: 12px;
+    background-color: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
     &:focus {
-        border: 0;
         outline: 0;
-        box-shadow: 0 0 9px 5px #ddd;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px var(--primary-soft);
     }
 `
 
 export const ErrorMessage = styled.div`
-    color: red;
-    align-text: center;
-    margin-top:10px;
+    color: var(--danger);
+    background-color: var(--danger-soft);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    text-align: center;
+    margin-top: 12px;
 `

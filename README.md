@@ -37,6 +37,7 @@ Obs.: Caso queira subir apenas o banco de dados, é necessário comentar as dema
 172.45.45.20   log.crescer.lab
 172.45.45.20   malicious-server.crescer.lab
 172.45.45.20   trailer-viewer.crescer.lab
+172.45.45.20   dtrack.crescer.lab
 ```
 
 

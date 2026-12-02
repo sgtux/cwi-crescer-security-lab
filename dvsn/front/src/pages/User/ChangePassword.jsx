@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
-import { TextInput, ErrorMessage, CustomButton, SuccessMessage } from '../../components'
-import { Container } from './styles'
+import { TextInput, ErrorMessage, CustomButton, SuccessMessage, PageTitle } from '../../components'
+import { Container, FieldName } from './styles'
 
 import { usuarioService, adminService } from '../../services'
 
@@ -63,10 +63,16 @@ export function ChangePassword() {
 
     return (
         <Container>
-            <TextInput style={{ width: 200 }} value={password} placeholder="Senha" onChange={e => setPassword(e.target.value)} />
-            <TextInput style={{ width: 200 }} value={confirm} placeholder="Confirmação" onChange={e => setConfirm(e.target.value)} />
-            <br /><br />
-            <CustomButton onClick={() => save()}>ALTERAR</CustomButton>
+            <PageTitle>Alterar senha</PageTitle>
+            <div>
+                <FieldName>Nova senha</FieldName>
+                <TextInput value={password} placeholder="Senha" onChange={e => setPassword(e.target.value)} />
+            </div>
+            <div>
+                <FieldName>Confirmação</FieldName>
+                <TextInput value={confirm} placeholder="Confirmação" onChange={e => setConfirm(e.target.value)} />
+            </div>
+            <CustomButton onClick={() => save()}>Alterar</CustomButton>
             {errorMessage && <ErrorMessage>{errorMessage}</ErrorMessage>}
             {successMessage && <SuccessMessage>{successMessage}</SuccessMessage>}
         </Container>

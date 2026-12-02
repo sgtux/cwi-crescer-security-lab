@@ -21,7 +21,8 @@
     "start": "react-scripts start",
     "build": "BUILD_PATH='../api/src/main/resources/public/' react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "bom": "pnpm sbom --sbom-format cyclonedx --sbom-spec-version 1.6 --sbom-type application --prod --out bom.json && node scripts/sanitize-bom.js bom.json"
   },
   "eslintConfig": {
     "extends": [
@@ -41,5 +42,5 @@
       "last 1 safari version"
     ]
   },
-  "proxy": "http://localhost:8080/"
+  "proxy": "http://172.45.45.30:8080/"
 }

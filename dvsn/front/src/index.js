@@ -4,29 +4,15 @@ import ReactDOM from 'react-dom'
 import './index.css'
 import { RootComponent } from './components'
 import { Store } from './store'
-import { createTheme, ThemeProvider } from '@mui/material'
-import { green } from '@mui/material/colors'
+import { applyTheme, getTheme } from './utils/theme'
 
-const darkTheme = createTheme({
-  palette: {
-    mode: 'dark',
-    primary: {
-      main: green[500]
-    },
-    text: {
-      primary: '#aaa',
-      secondary: '#777'
-    },
-  },
-});
+applyTheme(getTheme())
 
 ReactDOM.render(
   <React.StrictMode>
-    <ThemeProvider theme={darkTheme}>
-      <Provider store={Store}>
-        <RootComponent />
-      </Provider>
-    </ThemeProvider>
+    <Provider store={Store}>
+      <RootComponent />
+    </Provider>
   </React.StrictMode>,
   document.getElementById('root')
 )
