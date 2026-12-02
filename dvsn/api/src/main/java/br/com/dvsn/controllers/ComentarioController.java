@@ -63,7 +63,7 @@ public class ComentarioController extends BaseController {
         }
     }
 
-    @DeleteMapping("comentario/{id}")
+    @DeleteMapping("comentario/{id:\\d+}")
     public ResponseEntity<?> removerComentario(@PathVariable long id) {
 
         try {

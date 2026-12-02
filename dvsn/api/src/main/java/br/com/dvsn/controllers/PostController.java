@@ -89,7 +89,7 @@ public class PostController extends BaseController {
         }
     }
 
-    @RequestMapping("removerPost/{id}")
+    @RequestMapping("removerPost/{id:\\d+}")
     public ResponseEntity<?> removerPost(HttpServletRequest request, @PathVariable long id) {
 
         try {

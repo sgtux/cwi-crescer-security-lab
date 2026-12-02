@@ -2,6 +2,7 @@ package br.com.dvsn.controllers;
 
 import br.com.dvsn.dtos.UsuarioDto;
 import br.com.dvsn.dtos.UsuarioExibicaoDto;
+import br.com.dvsn.dtos.UsuarioLogadoDto;
 import br.com.dvsn.helpers.StringHelper;
 import br.com.dvsn.repository.PostRepository;
 import br.com.dvsn.security.CsrfToken;
@@ -44,7 +45,7 @@ public class UsuarioController extends BaseController {
         }
     }
 
-    @GetMapping("usuario/{id}")
+    @GetMapping("usuario/{id:\\d+}")
     public ResponseEntity<?> obterDadosUsuario(@PathVariable long id) {
         try {
             var usuario = usuarioRepository.buscarPorId(id);
@@ -52,13 +53,13 @@ public class UsuarioController extends BaseController {
             if (usuario == null)
                 return badRequest("Usuário não encontrado.");
 
-            return ResponseEntity.ok(usuario);
+            return ResponseEntity.ok(new UsuarioLogadoDto(usuario));
         } catch (Exception ex) {
             return internalServerError(ex);
         }
     }
 
-    @PutMapping("usuario/{id}")
+    @PutMapping("usuario/{id:\\d+}")
     public ResponseEntity<?> update(@PathVariable long id, @RequestPart(required = false) String nome,
             @RequestPart(required = false) String sobrenome, @RequestPart(required = false) MultipartFile imagem) {
         try {
